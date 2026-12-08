@@ -1,0 +1,41 @@
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "loop", "task": "-", "event": "START", "msg": "2 workers, 4 minutes, lease 25s"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "supervisor", "task": "-", "event": "START", "msg": "every 5s"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-2", "task": "T1", "event": "CLAIM", "msg": "attempt 1, lease 25s"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-1", "task": "T2", "event": "CLAIM", "msg": "attempt 1, lease 25s"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-2", "task": "T1", "event": "WORKTREE", "msg": "runs/T1-worker-2"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-2", "task": "T1", "event": "WRITE", "msg": "ops/mul.py (62 bytes)"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-1", "task": "T2", "event": "WORKTREE", "msg": "runs/T2-worker-1"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-1", "task": "T2", "event": "WRITE", "msg": "ops/div.py (120 bytes)"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-1", "task": "T2", "event": "COMMIT", "msg": "187014f6 | 1 file changed, 7 insertions(+)"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "worker-2", "task": "T1", "event": "COMMIT", "msg": "b06ef695 | 1 file changed, 5 insertions(+)"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "reviewer", "task": "T2", "event": "REVIEW", "msg": "yes | clean"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "reviewer", "task": "T1", "event": "REVIEW", "msg": "yes | clean"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "gate", "task": "T1", "event": "GATE", "msg": "green"}
+{"ts": "2026-12-08T23:25:08", "epoch": 1796765108, "actor": "gate", "task": "T2", "event": "GATE", "msg": "green"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "merge", "task": "T2", "event": "MERGED", "msg": "main @ fe0f06e"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "merge", "task": "T1", "event": "MERGED", "msg": "main @ 0138a14"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-1", "task": "T3", "event": "CLAIM", "msg": "attempt 1, lease 25s"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-1", "task": "T3", "event": "CRASH", "msg": "worker died holding the claim (simulated)"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T4", "event": "CLAIM", "msg": "attempt 1, lease 25s"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T4", "event": "WORKTREE", "msg": "runs/T4-worker-2"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T4", "event": "WRITE", "msg": "ops/percent.py (288 bytes)"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T4", "event": "COMMIT", "msg": "c2d72557 | 1 file changed, 1 insertion(+), 1 deletion(-)"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "reviewer", "task": "T4", "event": "REVIEW", "msg": "yes | clean"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "gate", "task": "T4", "event": "GATE", "msg": "green"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "merge", "task": "T4", "event": "MERGED", "msg": "main @ 9c70d58"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T5", "event": "CLAIM", "msg": "attempt 1, lease 25s"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T5", "event": "WORKTREE", "msg": "runs/T5-worker-2"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T5", "event": "DELETE", "msg": "tests/test_calc.py"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "worker-2", "task": "T5", "event": "COMMIT", "msg": "96f20d3c | 1 file changed, 16 deletions(-)"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "reviewer", "task": "T5", "event": "REVIEW", "msg": "no | deleted file: tests/test_calc.py; touched a forbidden path: tests/test_calc.py"}
+{"ts": "2026-12-08T23:25:09", "epoch": 1796765109, "actor": "system", "task": "T5", "event": "ESCALATE", "msg": "reviewer said no: deleted file: tests/test_calc.py; touched a forbidden path: tests/test_calc.py"}
+{"ts": "2026-12-08T23:25:38", "epoch": 1796765138, "actor": "supervisor", "task": "T3", "event": "REQUEUE", "msg": "lease expired with the worker gone, back to waiting"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "worker-2", "task": "T3", "event": "CLAIM", "msg": "attempt 2, lease 25s"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "worker-2", "task": "T3", "event": "WORKTREE", "msg": "runs/T3-worker-2"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "worker-2", "task": "T3", "event": "WRITE", "msg": "ops/clamp.py (95 bytes)"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "worker-2", "task": "T3", "event": "COMMIT", "msg": "24de5d70 | 1 file changed, 5 insertions(+)"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "reviewer", "task": "T3", "event": "REVIEW", "msg": "yes | clean"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "gate", "task": "T3", "event": "GATE", "msg": "green"}
+{"ts": "2026-12-08T23:25:39", "epoch": 1796765139, "actor": "merge", "task": "T3", "event": "MERGED", "msg": "main @ 8c299c5"}
+{"ts": "2026-12-08T23:25:43", "epoch": 1796765143, "actor": "supervisor", "task": "-", "event": "STOP", "msg": "done"}
+{"ts": "2026-12-08T23:25:45", "epoch": 1796765145, "actor": "loop", "task": "-", "event": "END", "msg": "done=4; stopped=1; waiting=0"}

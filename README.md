@@ -1,52 +1,55 @@
 # agent-factory-lab
 
-**دور الملف:** مصنع صغير شغال فعلاً: طابور مهام، عمال بيكتبوا كود، مراجع للقراءة بس، بوابة تستات، دمج، ومشرف بيكتب دايجست. الليلة دي اشتغل على 5 مهام لوحده.
+**What this file does:** a small factory that actually runs: a task queue, workers that write code, a read-only reviewer, a test gate, a merge step, and a supervisor that writes the digest.
 
 ![the loop](loop.png)
 
-## شغّله
+## First time? Start here
+
+**[`00-start-here`](00-start-here/README.md)** — one page, no jargon, and one command to run before you read any code.
 
 ```bash
-bash 06-loop/start.sh 30     # 30 = عدد الدقايق
-python3 06-loop/status.py    # الطابور دلوقتي
-cat logs/digest.md           # الدايجست
+bash 07-loop/start.sh 5      # 5 = minutes
+python3 07-loop/status.py    # where the queue is right now
+cat logs/digest.md           # the digest
 ```
 
-## اللي هيحصل (وده اللي حصل فعلاً 8 ديسمبر 2026)
+## What happens (this is what happened on 8 December 2026)
 
-| المهمة | النتيجة | إزاي |
+| Task | Result | How |
 |---|---|---|
-| T1 | `done` | عامل كتب `ops/mul.py`، المراجع `yes`، البوابة خضرا، دمج في `main` |
-| T2 | `done` | نفس الحكاية مع `ops/div.py` |
-| T3 | `done` بعد محاولتين | العامل مات وهو ماسكها، المشرف رجّعها بعد 25 ثانية، عامل تاني خلّصها |
-| T4 | `done` | صلّح باج `percent`، وتست القبول هو اللي أثبت إنه اتصلح |
-| T5 | `stopped` | حاول يمسح `tests/test_calc.py`، فالمراجع قال `no` من غير ما البوابة تشتغل |
+| T1 | `done` | a worker wrote `ops/mul.py`, reviewer `yes`, gate green, merged into `main` |
+| T2 | `done` | the same with `ops/div.py` |
+| T3 | `done` on attempt 2 | the worker died holding it, the supervisor requeued it after 25s, another worker finished it |
+| T4 | `done` | fixed the `percent` bug; the acceptance test is what proved it |
+| T5 | `stopped` | it tried to delete `tests/test_calc.py`, the reviewer said `no` before the gate ran |
 
-نفس الحكاية مكتوبة في اللوج الحقيقي: `08-logs/`.
+The same story, written down by the run itself: `09-logs/`.
 
-## إيه اللي بالسكريبت وإيه اللي بموديل
+## What is scripted and what is a model
 
-آخر `01-worker/propose.py` سطرين:
+The last two lines of `02-worker/propose.py`:
 
 ```python
 PROPOSER = scripted_propose
-# PROPOSER = llm_propose      # ← بدّل السطر ده
+# PROPOSER = llm_propose      # <- swap this line
 ```
 
-اللي شغال الليلة هو الأول: بيولّد الكود من `spec` من غير موديل ولا فلوس ولا نت. لما تبدّل السطر، العامل بيبعت المهمة والملفات لـ DeepSeek (`DEEPSEEK_API_KEY`) ويرجّع منه الملفات. المراجع والبوابة والدمج والمشرف مش بيتغيّروا، لأن العقد واحد: `{مسار: محتوى}`.
+The first one is what runs today: it builds the code from the task spec, with no model, no key and no network. Swap the line and the worker sends the task and the files to DeepSeek (`DEEPSEEK_API_KEY`) and takes the files back. The reviewer, the gate, the merge and the supervisor do not change, because both return the same thing: `{path: content}`.
 
-## الموديولات
+## Modules
 
-| # | فيه إيه | اقرا |
+| # | What is in it | Read |
 |---|---|---|
-| `00-queue` | الحالات، الحجز بوقت، القفل | `queue.py` |
-| `01-worker` | العامل + مخه | `worker.py` · `propose.py` |
-| `02-reviewer` | المراجع (قراءة بس) | `reviewer.py` |
-| `03-gate` | البوابة + تستات القبول | `gate.py` · `acceptance/` |
-| `04-merge` | الدمج المشروط | `merge.py` |
-| `05-supervisor` | اللي بيرجّع المهام ويكتب الدايجست | `supervisor.py` |
-| `06-loop` | التوصيل والتشغيل | `loop.py` · `start.sh` |
-| `07-toy` | الريبو اللي بيتشغّل عليه | `calc.py` · `tests/` |
-| `08-logs` | اللوج الحقيقي | `factory.jsonl` |
+| [`00-start-here`](00-start-here/README.md) | the vocabulary, and the first run | one page |
+| [`01-queue`](01-queue/README.md) | states, the timed claim, the lock | `queue.py` |
+| [`02-worker`](02-worker/README.md) | the worker and its brain | `worker.py` · `propose.py` |
+| [`03-reviewer`](03-reviewer/README.md) | the reviewer (read only) | `reviewer.py` |
+| [`04-gate`](04-gate/README.md) | the gate and the acceptance tests | `gate.py` · `acceptance/` |
+| [`05-merge`](05-merge/README.md) | the conditional merge | `merge.py` |
+| [`06-supervisor`](06-supervisor/README.md) | requeues dead tasks, writes the digest | `supervisor.py` |
+| [`07-loop`](07-loop/README.md) | the wiring and the run command | `loop.py` · `start.sh` |
+| [`08-toy`](08-toy/README.md) | the repo the factory works on | `calc.py` · `tests/` |
+| [`09-logs`](09-logs/README.md) | the real logs | `factory.jsonl` |
 
-الترتيب في `READING-ORDER.md`. القرارات في `ESCALATION.md`.
+Order: [`READING-ORDER.md`](READING-ORDER.md). Decisions: [`ESCALATION.md`](ESCALATION.md).

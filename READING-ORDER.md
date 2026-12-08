@@ -1,31 +1,44 @@
-# READING-ORDER
+# READING-ORDER — the order, and one rule: no code before the first run.
 
-**دور الملف:** الترتيب اللي تقرا بيه، وإيه اللي ما تلمسوش.
+**What this file does:** it gives the reading order, what not to touch yet, and the first safe change to try.
 
-اقرا بالترتيب. كل موديول فيه `README.md` فيه رسمة، وجنبها الكود اللي بيتنفّذ.
+## If you do not know what an agent, a queue or a gate is
 
-| # | اقرا | هتفهم إيه | دقايق |
+1. Open [`00-start-here/README.md`](00-start-here/README.md). Ten words, one line each, and next to each one the file that implements it.
+2. Run the thing before you read any code:
+
+   ```bash
+   bash 07-loop/start.sh 5
+   ```
+
+3. Look at the last table: four tasks `done`, one `stopped`. Notice T3 (ran twice) and T5 (stopped).
+4. Then come back here.
+
+## After you have watched it run
+
+| # | Read first | What you will understand | Minutes |
 |---|---|---|---|
-| 00 | `00-queue/queue.py` | إزاي مهمة بتتحجز ومحدش ياخدها مرتين | 2 |
-| 01 | `01-worker/worker.py` | العامل بيعمل إيه بالظبط، وفين بيتكتب الكود | 3 |
-| 01 | `01-worker/propose.py` | السطر اللي بيحوّل العامل لموديل حقيقي | 1 |
-| 02 | `02-reviewer/reviewer.py` | مين اللي بيقول `no` وإمتى | 2 |
-| 03 | `03-gate/gate.py` | مين الوحيد اللي بيوافق على دمج | 2 |
-| 04 | `04-merge/merge.py` | إزاي الدمج بيترفض | 1 |
-| 05 | `05-supervisor/supervisor.py` | مين بيرجّع المهام اللي مات صاحبها | 2 |
-| 06 | `06-loop/loop.py` | إزاي كله بيتوصّل ببعض | 3 |
-| 08 | `08-logs/factory.jsonl` | اللوج الحقيقي، سطر سطر | 3 |
+| 01 | [`01-queue/README.md`](01-queue/README.md) | how a task is claimed and never given to two workers | 2 |
+| 02 | [`02-worker/README.md`](02-worker/README.md) | what the worker does, and where the code is written | 2 |
+| 03 | [`03-reviewer/README.md`](03-reviewer/README.md) | who says `no`, and when | 2 |
+| 04 | [`04-gate/README.md`](04-gate/README.md) | the only thing that can approve a merge | 2 |
+| 05 | [`05-merge/README.md`](05-merge/README.md) | how a merge gets refused | 1 |
+| 06 | [`06-supervisor/README.md`](06-supervisor/README.md) | who puts a dead worker's task back | 2 |
+| 07 | [`07-loop/README.md`](07-loop/README.md) | how the pieces are wired together | 2 |
+| 09 | [`09-logs/factory.jsonl`](09-logs/factory.jsonl) | the real log, line by line | 3 |
 
-## ما تلمسوش لسه
+Every module has a README with a diagram next to the code it describes.
 
-- `02-reviewer/` و `03-gate/` و `04-merge/`: دول اللي بيمنعوك. لو غيّرتهم، مش هتلاقي حاجة بتمنعك.
-- `07-toy/tests/`: دي الحقيقة اللي البوابة بتقيس عليها. العامل ممنوع يلمسها، وانت كمان في الأول.
-- `00-queue/tasks.json`: لو غيّرت `spec` لازم تغيّر تست القبول اللي في `03-gate/acceptance/` معاه، وإلا المهمة هتعدّي وهي غلط.
+## Do not touch yet
 
-## أول حاجة آمنة تجرّبها
+- `03-reviewer/`, `04-gate/`, `05-merge/`: these are the parts that stop you. Change them and nothing stops you any more.
+- `08-toy/tests/`: this is the truth the gate measures against. The worker may not touch it, and neither should you at first.
+- `01-queue/tasks.json`: if you change a `spec`, change the matching acceptance test in `04-gate/acceptance/`, or the task will pass while being wrong.
 
-1. ضيف `T6` في `00-queue/tasks.json` (نفس شكل `T1`) و`03-gate/acceptance/T6.py`.
-2. `bash 06-loop/start.sh 5`
-3. شوفها بتمشي لوحدها في `logs/factory.jsonl`.
+## First safe change
 
-لو عايز تشوف الرفض: غيّر `spec` بتاع `T6` يمسح `tests/test_calc.py`، وشوف المراجع بيرفض إزاي.
+1. Add `T6` to `01-queue/tasks.json` (same shape as `T1`) and `04-gate/acceptance/T6.py`.
+2. `bash 07-loop/start.sh 5`
+3. Watch it go through on its own in `logs/factory.jsonl`.
+
+Want to see a refusal? Make the `spec` of `T6` delete `tests/test_calc.py` and watch the reviewer say no.

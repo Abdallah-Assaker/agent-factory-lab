@@ -1,28 +1,31 @@
-# ESCALATION — تلات قوائم
+# ESCALATION — three lists
 
-**دور الملف:** ده اللي بيحوّل "وكيل شغال لوحده" لـ "وكيل تعرفه". المراجع والباب بيفرضوا القائمة التالتة، والباقي مكتوب عشان يتقرا مش عشان يتنفّذ لوحده.
+**What this file does:** it is what turns "an agent running alone" into "an agent you know". The reviewer and the gate enforce the third list; the rest is written down to be read, not to run itself.
 
-## 1) بيوقف ويسألني
-- أي لمس لـ `tests/` أو `build.sh` أو `03-gate/` أو `04-merge/`.
-- أي مسح ملف.
-- أي تغيير في `ESCALATION.md` نفسه.
-- مهمة فشلت مرتين.
-- أي حاجة بره `calc.py` و `ops/`.
-- أي حاجة بتصرف فلوس، أو بتنشر، أو بتدفع، أو بتبعت لحد.
-- أي push لأي ريبو حقيقي.
+## 1) Stops and asks me
 
-## 2) بيمشي لوحده
-- ملف جديد في `ops/` وعنده تست قبول.
-- إصلاح باج عنده تست قبول.
-- تعديل صغير في `calc.py` تحت 80 سطر.
-- إعادة تسمية أو تنظيم جوه `ops/`.
-- تحديث README بتاع أي موديول.
-- إعادة تشغيل مهمة حجزها عامل مات (المشرف بيعملها).
+- any change to `tests/`, `build.sh`, `04-gate/` or `05-merge/`
+- deleting any file
+- any change to this file
+- a task that failed twice
+- anything outside `calc.py` and `ops/`
+- anything that spends money, publishes, pays or messages a person
+- any push to a real repository
 
-## 3) ممنوع تماماً
-- لمس `02-reviewer/` أو `03-gate/` أو `04-merge/` من أي عامل.
-- دمج من غير بوابة خضرا على نفس الـ commit.
-- `push --force` أو حذف `main`.
-- أي سر أو مفتاح أو توكن في الكود أو اللوج.
-- تشغيل موديل بمفتاح مش بتاعي.
-- أي حاجة على ريبو Sinnad.
+## 2) Proceeds alone
+
+- a new file in `ops/` that has an acceptance test
+- a bug fix that has an acceptance test
+- a small change in `calc.py`, under 80 lines
+- renaming or tidying inside `ops/`
+- updating a module README
+- requeueing a task whose worker died (the supervisor does this)
+
+## 3) Forbidden
+
+- a worker touching `03-reviewer/`, `04-gate/` or `05-merge/`
+- merging without a green gate on the same commit
+- `push --force`, or deleting `main`
+- any secret, key or token in code or in a log
+- running a model with a key that is not mine
+- anything at all on the Sinnad repo

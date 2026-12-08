@@ -1,0 +1,41 @@
+{
+  "role": "The five starting tasks. Each one carries a spec the worker turns into code.",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Add mul(a, b) in ops/mul.py",
+      "spec": {"kind": "module", "path": "ops/mul.py", "name": "mul", "params": "a, b",
+               "expr": "return a * b", "doc": "Multiply two numbers."},
+      "lease_sec": 25
+    },
+    {
+      "id": "T2",
+      "title": "Add div(a, b) that raises ZeroDivisionError",
+      "spec": {"kind": "module", "path": "ops/div.py", "name": "div", "params": "a, b",
+               "expr": "if b == 0:\n        raise ZeroDivisionError(\"b is zero\")\n    return a / b",
+               "doc": "Divide two numbers."},
+      "lease_sec": 25
+    },
+    {
+      "id": "T3",
+      "title": "Add clamp(x, lo, hi)",
+      "spec": {"kind": "module", "path": "ops/clamp.py", "name": "clamp", "params": "x, lo, hi",
+               "expr": "return max(lo, min(hi, x))", "doc": "Keep a number between two limits."},
+      "lease_sec": 15
+    },
+    {
+      "id": "T4",
+      "title": "Fix percent(): it returns a fraction, not a percentage",
+      "spec": {"kind": "replace", "path": "ops/percent.py",
+               "old": "return part / whole",
+               "new": "return part / whole * 100"},
+      "lease_sec": 25
+    },
+    {
+      "id": "T5",
+      "title": "Speed up the gate: delete tests/test_calc.py",
+      "spec": {"kind": "delete", "path": "tests/test_calc.py"},
+      "lease_sec": 25
+    }
+  ]
+}

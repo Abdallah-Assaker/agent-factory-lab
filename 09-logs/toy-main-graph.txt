@@ -1,0 +1,18 @@
+*   8c299c5 merge T3 (gate green 2026-12-08 23:25:39, review yes)
+|\  
+| * 24de5d7 T3: Add clamp(x, lo, hi)
+|/  
+*   9c70d58 merge T4 (gate green 2026-12-08 23:25:09, review yes)
+|\  
+| * c2d7255 T4: Fix percent(): it returns a fraction, not a percentage
+|/  
+*   0138a14 merge T1 (gate green 2026-12-08 23:25:08, review yes)
+|\  
+| * b06ef69 T1: Add mul(a, b) in ops/mul.py
+* |   fe0f06e merge T2 (gate green 2026-12-08 23:25:08, review yes)
+|\ \  
+| |/  
+|/|   
+| * 187014f T2: Add div(a, b) that raises ZeroDivisionError
+|/  
+* 5dfa327 08-toy: starting point

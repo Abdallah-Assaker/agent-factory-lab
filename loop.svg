@@ -17,7 +17,7 @@
 
   <!-- queue -->
   <rect x="30" y="150" width="180" height="120" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="120" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">00 QUEUE</text>
+  <text x="120" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">01 QUEUE</text>
   <text x="120" y="203" font-size="12" text-anchor="middle" fill="#444">waiting · claimed</text>
   <text x="120" y="221" font-size="12" text-anchor="middle" fill="#444">in_review · done</text>
   <text x="120" y="239" font-size="12" text-anchor="middle" fill="#444">stopped</text>
@@ -25,7 +25,7 @@
 
   <!-- worker -->
   <rect x="250" y="150" width="180" height="120" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="340" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">01 WORKER</text>
+  <text x="340" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">02 WORKER</text>
   <text x="340" y="203" font-size="12" text-anchor="middle" fill="#444">own git worktree</text>
   <text x="340" y="221" font-size="12" text-anchor="middle" fill="#444">propose.py writes files</text>
   <text x="340" y="239" font-size="12" text-anchor="middle" fill="#444">one commit</text>
@@ -33,7 +33,7 @@
 
   <!-- reviewer -->
   <rect x="470" y="150" width="170" height="120" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="555" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">02 REVIEWER</text>
+  <text x="555" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">03 REVIEWER</text>
   <text x="555" y="203" font-size="12" text-anchor="middle" fill="#444">reads the diff only</text>
   <text x="555" y="221" font-size="12" text-anchor="middle" fill="#444">never writes, never merges</text>
   <text x="555" y="239" font-size="12" text-anchor="middle" fill="#444">yes / no + reason</text>
@@ -41,7 +41,7 @@
 
   <!-- gate -->
   <rect x="680" y="150" width="180" height="120" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="770" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">03 GATE</text>
+  <text x="770" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">04 GATE</text>
   <text x="770" y="203" font-size="12" text-anchor="middle" fill="#444">clean worktree at sha</text>
   <text x="770" y="221" font-size="12" text-anchor="middle" fill="#444">build + repo tests</text>
   <text x="770" y="239" font-size="12" text-anchor="middle" fill="#444">+ acceptance test</text>
@@ -49,7 +49,7 @@
 
   <!-- merge -->
   <rect x="878" y="150" width="182" height="120" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="969" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">04 MERGE</text>
+  <text x="969" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">05 MERGE</text>
   <text x="969" y="203" font-size="12" text-anchor="middle" fill="#444">refuses unless</text>
   <text x="969" y="221" font-size="12" text-anchor="middle" fill="#444">green + yes + same sha</text>
   <text x="969" y="239" font-size="12" text-anchor="middle" fill="#444">merge --no-ff</text>
@@ -69,7 +69,7 @@
 
   <!-- supervisor -->
   <rect x="240" y="378" width="400" height="104" rx="10" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <text x="440" y="408" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">05 SUPERVISOR — every 5s</text>
+  <text x="440" y="408" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">06 SUPERVISOR — every 5s</text>
   <text x="440" y="432" font-size="12" text-anchor="middle" fill="#444">claimed + lease expired → waiting</text>
   <text x="440" y="450" font-size="12" text-anchor="middle" fill="#444">that is how T3 finished on attempt 2</text>
   <text x="440" y="468" font-size="12" text-anchor="middle" fill="#444">writes one digest for the morning</text>
@@ -88,11 +88,11 @@
 
   <!-- digest -->
   <rect x="30" y="378" width="180" height="104" rx="10" fill="#f4f1ea" stroke="#777" stroke-width="1.5"/>
-  <text x="120" y="408" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">08 LOGS</text>
+  <text x="120" y="408" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">09 LOGS</text>
   <text x="120" y="430" font-size="11" text-anchor="middle" fill="#555">factory.jsonl</text>
   <text x="120" y="448" font-size="11" text-anchor="middle" fill="#555">digest.md</text>
   <text x="120" y="466" font-size="11" text-anchor="middle" fill="#555">escalations.md</text>
 
   <text x="40" y="528" font-size="13" fill="#333">41 log events · 4 merges into main · 1 requeue after a dead worker · 1 task stopped for you</text>
-  <text x="40" y="550" font-size="12" fill="#777">no push anywhere · toy repo lives in runs/toy and is rebuilt from 07-toy every run</text>
+  <text x="40" y="550" font-size="12" fill="#777">no push anywhere · toy repo lives in runs/toy and is rebuilt from 08-toy every run</text>
 </svg>
